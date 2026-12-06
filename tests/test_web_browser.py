@@ -78,7 +78,7 @@ def test_report_copy_and_opt_in_feedback_in_browser(open_page):
         "links": [
             {"label": "cybercrime.gov.in", "url": "https://www.cybercrime.gov.in/",
              "instruction": "If you lost money or shared card, UPI or bank details, call 1930 immediately or report at"},
-            {"label": "sancharsaathi.gov.in", "url": "https://sancharsaathi.gov.in/",
+            {"label": "sancharsaathi.gov.in/sfc", "url": "https://sancharsaathi.gov.in/sfc",
              "instruction": "Report suspicious calls, SMS or WhatsApp messages within 30 days through Chakshu at"},
         ],
     }
@@ -101,7 +101,7 @@ def test_report_copy_and_opt_in_feedback_in_browser(open_page):
     for link in report["links"]:
         expect(page.locator("#report-links").get_by_role("link", name=link["label"])).to_have_attribute("href", link["url"])
     expect(page.locator("#report-links")).to_contain_text("call 1930 immediately")
-    expect(page.locator("#report-links")).to_contain_text("within 30 days through Chakshu")
+    expect(page.locator("#report-links")).to_contain_text("Report suspicious calls, SMS or WhatsApp messages")
     expect(page.locator("#report-links")).to_contain_text("official app")
     expect(page.locator("#report-links")).to_contain_text("Report fraud in your UPI app.")
     page.get_by_role("button", name="Copy report").click()

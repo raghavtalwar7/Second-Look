@@ -66,7 +66,7 @@ def scam_report(result: CheckResponse, message: str) -> ScamReport | None:
         links=[
             ReportLink(label="cybercrime.gov.in", url="https://www.cybercrime.gov.in/",
                        instruction=translate(language, REPORT_CYBERCRIME)),
-            ReportLink(label="sancharsaathi.gov.in", url="https://sancharsaathi.gov.in/",
+            ReportLink(label="sancharsaathi.gov.in/sfc", url="https://sancharsaathi.gov.in/sfc",
                        instruction=translate(language, REPORT_CHAKSHU)),
         ],
         bank=translate(language, REPORT_BANK), upi=translate(language, REPORT_UPI),

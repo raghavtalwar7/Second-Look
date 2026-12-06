@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import api
+from app.detector.language import LANGUAGES
 from app.detector.llm import Assessor, RateLimited, RawAssessment
 from app.detector.rules import url_findings
 
@@ -72,6 +73,15 @@ def test_homepage_serves_tab_logo(client_and_provider):
     assert icon.status_code == 200
     assert icon.headers["content-type"] == "image/svg+xml"
     assert icon.text.startswith('<svg xmlns="http://www.w3.org/2000/svg"')
+
+
+def test_homepage_lists_supported_reply_languages(client_and_provider):
+    client, _ = client_and_provider
+    page = client.get("/").text
+
+    copy = page.split('<span id="reply-languages">Replies are available in ', 1)[1].split(".</span>", 1)[0]
+    names = copy.replace(", and ", ", ").split(", ")
+    assert sorted(names) == sorted(aliases[0] for aliases in LANGUAGES.values())
 
 
 def test_family_scam_grounds_highlights_and_caches_assessment(client_and_provider):
