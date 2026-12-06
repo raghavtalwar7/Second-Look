@@ -57,7 +57,7 @@ def test_report_uses_only_short_exact_phrases(verdict):
     assert "bankpas" in report.bank
     assert [link.url for link in report.links] == [
         "https://www.cybercrime.gov.in/",
-        "https://sancharsaathi.gov.in/",
+        "https://sancharsaathi.gov.in/sfc",
     ]
 
 
@@ -69,7 +69,8 @@ def test_india_reporting_guidance_in_every_web_language(client, language):
     cybercrime, chakshu = report["links"]
     assert cybercrime["label"] == "cybercrime.gov.in"
     assert "1930" in cybercrime["instruction"]
-    assert chakshu["label"] == "sancharsaathi.gov.in"
+    assert chakshu["label"] == "sancharsaathi.gov.in/sfc"
+    assert chakshu["url"] == "https://sancharsaathi.gov.in/sfc"
     assert "30" in chakshu["instruction"]
     if language != "en":
         assert report["places"] != REPORT_PLACES

@@ -512,7 +512,7 @@ def test_telegram_share_is_separate_and_anonymous(telegram, caplog):
     initial = deliver_reply(client, text=message)
     assert "Share this message anonymously to improve the checker?" in initial["text"]
     assert "https://www.cybercrime.gov.in/" in initial["text"]
-    assert "https://sancharsaathi.gov.in/" in initial["text"]
+    assert "https://sancharsaathi.gov.in/sfc" in initial["text"]
     vote = press_button(client, initial, "👎 Wrong")
     assert not client.app.state.feedback.path.exists()
     voted = {**initial, "reply_markup": vote["reply_markup"]}

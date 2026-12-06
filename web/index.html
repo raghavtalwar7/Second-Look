@@ -57,7 +57,7 @@
 
         <div id="text-panel" role="tabpanel" aria-labelledby="text-tab">
           <label for="message">Paste the message</label>
-          <textarea id="message" rows="3" placeholder="Paste or type a text, email, or chat message here." autocomplete="off" spellcheck="false" aria-describedby="reply-language-hint message-error" required></textarea>
+          <textarea id="message" rows="3" placeholder="Paste or type a text, email, or chat message here." autocomplete="off" spellcheck="false" aria-describedby="reply-language-hint reply-languages message-error" required></textarea>
           <p class="field-error" id="message-error" role="alert"></p>
 
           <div class="examples" role="group" aria-labelledby="example-label">
@@ -100,6 +100,7 @@
         <div class="form-actions">
           <p class="form-note muted" id="privacy-note">
             <span id="reply-language-hint">Reply language is detected from your message.</span><br>
+            <span id="reply-languages">Replies are available in English, Hindi, Hinglish, Tamil, Bengali, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Spanish, French, German, Portuguese, and Dutch.</span><br>
             Remove passwords and codes. Sharing text as feedback is optional. <a href="#privacy">Privacy</a>
           </p>
           <button class="check-button" type="submit" aria-describedby="privacy-note" disabled><span id="check-label">Check message</span> <span id="check-arrow" aria-hidden="true">→</span></button>
