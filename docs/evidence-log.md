@@ -90,3 +90,4 @@ The 2 December 2026 audit found no task header that established either field for
 | 2026-12-06 | Automate | Record GitHub Actions Codex triage live status | CLI | unknown | unknown | unknown | this PR | Checked the published weekly workflow job history and documented that triage has yet to run live. |
 | 2026-12-07 | Automate | Publish weekly phishing evaluation | Cloud | unknown | unknown | unknown | this PR | Ran the rules-only detector on the labelled sample and fresh feed cases and generated the Markdown report. |
 | 2026-12-14 | Automate | Publish weekly phishing evaluation | Cloud | unknown | unknown | unknown | this PR | Ran the rules-only detector on the labelled sample and fresh feed cases and generated the Markdown report. |
+| 2026-12-21 | Automate | Publish weekly phishing evaluation | Cloud | unknown | unknown | unknown | this PR | Ran the rules-only detector on the labelled sample and fresh feed cases and generated the Markdown report. |
